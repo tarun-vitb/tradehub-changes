@@ -4,10 +4,10 @@ import Button from '../common/Button'
 
 const ProductFilters = ({ filters, onFilterChange, onClearFilters }) => {
   const priceRanges = [
-    { label: 'Under $50', min: 0, max: 50 },
-    { label: '$50 - $100', min: 50, max: 100 },
-    { label: '$100 - $300', min: 100, max: 300 },
-    { label: 'Over $300', min: 300, max: 10000 },
+    { label: 'Under ₹4,150', min: 0, max: 4150 },
+    { label: '₹4,150 - ₹8,300', min: 4150, max: 8300 },
+    { label: '₹8,300 - ₹24,900', min: 8300, max: 24900 },
+    { label: 'Over ₹24,900', min: 24900, max: 830000 },
   ]
   
   const sortOptions = [

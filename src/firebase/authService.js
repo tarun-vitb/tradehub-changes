@@ -48,6 +48,10 @@ export const getAuthErrorMessage = (errorCode) => {
  * Enables "Remember me" functionality
  */
 export const initializeAuthPersistence = async () => {
+  if (!auth) {
+    console.warn("Firebase auth not initialized. Skipping persistence setup.");
+    return;
+  }
   try {
     await setPersistence(auth, browserLocalPersistence);
   } catch (error) {
@@ -65,6 +69,13 @@ export const initializeAuthPersistence = async () => {
  * @returns {Promise<{user: object, success: boolean, error?: string}>}
  */
 export const signUp = async (email, password, displayName) => {
+  if (!auth) {
+    return {
+      success: false,
+      error: "Firebase is not configured. Please set up environment variables.",
+      errorCode: "auth/not-initialized",
+    };
+  }
   try {
     // Validate inputs
     if (!email?.trim() || !password || !displayName?.trim()) {
@@ -130,6 +141,13 @@ export const signUp = async (email, password, displayName) => {
  * @returns {Promise<{user: object, success: boolean, error?: string}>}
  */
 export const login = async (email, password) => {
+  if (!auth) {
+    return {
+      success: false,
+      error: "Firebase is not configured. Please set up environment variables.",
+      errorCode: "auth/not-initialized",
+    };
+  }
   try {
     if (!email?.trim() || !password) {
       throw new Error("auth/invalid-input");
@@ -161,6 +179,9 @@ export const login = async (email, password) => {
  * @returns {Promise<{success: boolean, error?: string}>}
  */
 export const logout = async () => {
+  if (!auth) {
+    return { success: true }; // Silently succeed if auth not initialized
+  }
   try {
     await signOut(auth);
     return { success: true };
@@ -180,6 +201,13 @@ export const logout = async () => {
  * @returns {Promise<{success: boolean, error?: string, message?: string}>}
  */
 export const resetPassword = async (email) => {
+  if (!auth) {
+    return {
+      success: false,
+      error: "Firebase is not configured. Please set up environment variables.",
+      errorCode: "auth/not-initialized",
+    };
+  }
   try {
     if (!email?.trim()) {
       throw new Error("auth/invalid-email");
@@ -220,6 +248,13 @@ export const resetPassword = async (email) => {
  * }, []);
  */
 export const onAuthStateChange = (callback) => {
+  if (!auth) {
+    // If auth is not initialized, immediately call callback with null user
+    callback(null, false);
+    // Return a no-op unsubscribe function
+    return () => {};
+  }
+
   let isFirstCall = true;
 
   const unsubscribe = onAuthStateChanged(auth, (user) => {
@@ -242,7 +277,7 @@ export const onAuthStateChange = (callback) => {
  * @returns {object|null} Current user or null if not authenticated
  */
 export const getCurrentUser = () => {
-  return auth.currentUser;
+  return auth?.currentUser || null;
 };
 
 /**
@@ -252,6 +287,12 @@ export const getCurrentUser = () => {
  * @returns {Promise<{success: boolean, error?: string}>}
  */
 export const updateUserProfile = async (updates) => {
+  if (!auth) {
+    return {
+      success: false,
+      error: "Firebase is not configured. Please set up environment variables.",
+    };
+  }
   try {
     const user = auth.currentUser;
     if (!user) {

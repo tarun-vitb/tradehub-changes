@@ -7,7 +7,7 @@ import MobileNav from './components/layout/MobileNav'
 import useStore from './store/useStore'
 import LoginModal from './components/auth/LoginModal'
 import RegisterModal from './components/auth/RegisterModal'
-import { searchAndRecommendProducts } from './utils/helpers'
+import { searchAndRecommendProducts, formatPrice } from './utils/helpers'
 import { products } from './utils/mockData'
 import './App.css'
 
@@ -114,7 +114,7 @@ const Header = () => {
                           <p className="text-xs text-text-secondary">{product.category}</p>
                         </div>
                         <span className="text-sm font-semibold text-primary-600 flex-shrink-0">
-                          ${product.price}
+                          {formatPrice(product.price)}
                         </span>
                       </button>
                     ))}
@@ -199,7 +199,7 @@ const Header = () => {
                             <p className="text-xs text-text-secondary">{product.category}</p>
                           </div>
                           <span className="text-sm font-semibold text-primary-600 flex-shrink-0">
-                            ${product.price}
+                            {formatPrice(product.price)}
                           </span>
                         </button>
                       ))}
@@ -228,7 +228,7 @@ const App = () => {
     <div className="min-h-screen flex flex-col">
       <div className="h-12 w-full bg-gradient-to-r from-primary-600 via-primary-500 to-amber-400 text-white text-sm font-medium flex items-center justify-center gap-2">
         <Sparkles className="w-4 h-4" aria-hidden="true" />
-        Holiday drop: free 2-day shipping on orders over $99
+        Holiday drop: free 2-day shipping on orders over ₹8,217
       </div>
       <Header />
 

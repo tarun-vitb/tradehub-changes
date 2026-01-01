@@ -40,17 +40,41 @@ const firebaseConfig = {
   measurementId: import.meta.env.VITE_FIREBASE_MEASUREMENT_ID,
 };
 
-// Initialize Firebase (singleton pattern)
-const app = initializeApp(firebaseConfig);
+// Check if Firebase config is valid (all required fields present)
+const hasValidConfig = firebaseConfig.apiKey && 
+                       firebaseConfig.authDomain && 
+                       firebaseConfig.projectId &&
+                       firebaseConfig.storageBucket &&
+                       firebaseConfig.messagingSenderId &&
+                       firebaseConfig.appId;
 
-// Initialize Firebase services
-export const auth = getAuth(app);
-export const db = getFirestore(app);
-export const storage = getStorage(app);
+// Initialize Firebase only if config is valid
+let app = null;
+let auth = null;
+let db = null;
+let storage = null;
+
+if (hasValidConfig) {
+  try {
+    app = initializeApp(firebaseConfig);
+    auth = getAuth(app);
+    db = getFirestore(app);
+    storage = getStorage(app);
+  } catch (error) {
+    console.error('Firebase initialization error:', error);
+    console.warn('⚠️ Firebase features will not work until environment variables are configured. See .env.example');
+  }
+} else {
+  console.warn('⚠️ Firebase environment variables not configured. App will run in demo mode with mock data.');
+  console.warn('⚠️ To enable Firebase, create .env.local with your Firebase credentials. See README_FIREBASE.md');
+}
+
+// Export Firebase services (may be null if not initialized)
+export { app, auth, db, storage };
 
 // Initialize Analytics only if supported (not in SSR/Node.js environments)
 let analytics = null;
-if (typeof window !== "undefined") {
+if (app && typeof window !== "undefined") {
   isSupported().then((supported) => {
     if (supported) {
       analytics = getAnalytics(app);
@@ -58,7 +82,7 @@ if (typeof window !== "undefined") {
   });
 }
 
-export { app, analytics };
+export { analytics };
 
 // Optional: Enable offline persistence (useful for mobile-like experiences)
 // ⚠️ Note: Enables local caching, but requires careful sync handling

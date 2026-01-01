@@ -12,7 +12,7 @@ const ProductListing = () => {
     category: searchParams.get('category') || 'All',
     sort: 'featured',
     priceMin: 0,
-    priceMax: 10000,
+    priceMax: 830000,
     minRating: 0,
   })
   const [visibleCount, setVisibleCount] = useState(8)
@@ -26,7 +26,7 @@ const ProductListing = () => {
   }
 
   const clearFilters = () => {
-    setFilters({ category: 'All', sort: 'featured', priceMin: 0, priceMax: 10000, minRating: 0 })
+    setFilters({ category: 'All', sort: 'featured', priceMin: 0, priceMax: 830000, minRating: 0 })
     setSearchParams({})
   }
 

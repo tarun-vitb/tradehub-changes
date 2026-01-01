@@ -11,7 +11,7 @@ const Checkout = () => {
   if (!allowed) return null
 
   const subtotal = getCartTotal()
-  const shipping = subtotal > 0 ? 12 : 0
+  const shipping = subtotal > 0 ? 996 : 0 // ₹996 (equivalent to $12)
   const tax = subtotal * 0.08
   const total = subtotal + shipping + tax
 
